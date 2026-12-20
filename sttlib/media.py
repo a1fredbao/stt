@@ -66,9 +66,7 @@ def decode_audio(
         "pipe:1",
     ]
     try:
-        result = subprocess.run(
-            command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False
-        )
+        result = subprocess.run(command, capture_output=True, check=False)
     except OSError as exc:
         raise RuntimeError(f"could not execute ffmpeg: {exc}") from exc
     if result.returncode:
