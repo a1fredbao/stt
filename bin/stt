@@ -1,0 +1,11 @@
+#!/bin/sh
+# IINA launches with a minimal environment. No shell startup or conda required.
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -z "${HOME:-}" ]; then
+    HOME=$("$PROJECT_DIR/.venv/bin/python" -c 'import os,pwd; print(pwd.getpwuid(os.getuid()).pw_dir)')
+    export HOME
+fi
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export PYTHONUTF8=1
+exec "$PROJECT_DIR/.venv/bin/python" "$PROJECT_DIR/stt.py" "$@"

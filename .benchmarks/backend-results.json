@@ -1,0 +1,410 @@
+[
+  {
+    "fixture": "english",
+    "round": 0,
+    "engine": "sensevoice",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.06833650000044145,
+      "load_seconds": 0.21103833300003316,
+      "transcribe_seconds": 0.5484287089930149,
+      "total_seconds": 0.8305329580034595
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and process those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording After reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally, while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.006430868167202572,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 1,
+    "engine": "sensevoice",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.06327991701255087,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.4546475829993142,
+      "total_seconds": 0.5205328750016633
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and process those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording After reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally, while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.006430868167202572,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 2,
+    "engine": "sensevoice",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.06334229199273977,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.45257441599096637,
+      "total_seconds": 0.518430249998346
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and process those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording After reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally, while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.006430868167202572,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 3,
+    "engine": "sensevoice",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.06261270800314378,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.4515917079988867,
+      "total_seconds": 0.5166642499971204
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and process those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording After reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally, while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.006430868167202572,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "chinese",
+    "round": 0,
+    "engine": "sensevoice",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05269808298908174,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.2282410420011729,
+      "total_seconds": 0.2821537499985425
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 10,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 1,
+    "engine": "sensevoice",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05135349999181926,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.22686549999343697,
+      "total_seconds": 0.2794307080039289
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 10,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 2,
+    "engine": "sensevoice",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05235670899855904,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.2264057499996852,
+      "total_seconds": 0.2799982500000624
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 10,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 3,
+    "engine": "sensevoice",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05114066699752584,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.22598337499948684,
+      "total_seconds": 0.2785270829917863
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 10,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "english",
+    "round": 0,
+    "engine": "sensevoice-mlx",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.0614514170010807,
+      "load_seconds": 1.421195874994737,
+      "transcribe_seconds": 0.5294932909891941,
+      "total_seconds": 2.014918957996997
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and processed those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording after reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.003215434083601286,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 1,
+    "engine": "sensevoice-mlx",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.07225054100854322,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.5199436670081923,
+      "total_seconds": 0.5947337079996942
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and processed those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording after reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.003215434083601286,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 2,
+    "engine": "sensevoice-mlx",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.0628571249981178,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.5216655419935705,
+      "total_seconds": 0.5869651670072926
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and processed those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording after reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.003215434083601286,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 3,
+    "engine": "sensevoice-mlx",
+    "duration": 108.1268125,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.06495895799889695,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.5214696249895496,
+      "total_seconds": 0.5888824169960571
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool; the goal was simple, people should be able to turn a long conversation into readable text without waiting for a long time, before changing the program, the team decided to measure its current performance; they prepared a short recording with clear speech, ordinary vocabulary, and natural pause between sentences, every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript, the first experiment processed the entire recording as one continuous sequence; the second experiment divided the recording into smaller sections and processed those sections one after another, the third experiment processed several sections together, this made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete for that reason, the engineers checked the beginning, the middle and the end of every transcript, they also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary, silence near a boundary provided a better place to divide the recording after reviewing the measurements, the team chose a practical default for the computer on the desk, they kept a command line option for, People who wanted to use less memory or compare different settings short recordings still worked normally while longer recordings could benefit from processing several sections together Finally, they wrote down the exact command used for the experiment this would help the next person repeat the measurement with a different recording the final report included the processing time and the limitations of the test with those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.003215434083601286,
+    "segment_count": 32,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "chinese",
+    "round": 0,
+    "engine": "sensevoice-mlx",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05494733298837673,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.2694025410019094,
+      "total_seconds": 0.3256547499913722
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字。随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 11,
+    "last_segment_end": 54.18
+  },
+  {
+    "fixture": "chinese",
+    "round": 1,
+    "engine": "sensevoice-mlx",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.057109624991426244,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.2649622500030091,
+      "total_seconds": 0.32327354200242553
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字。随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 11,
+    "last_segment_end": 54.18
+  },
+  {
+    "fixture": "chinese",
+    "round": 2,
+    "engine": "sensevoice-mlx",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05219979101093486,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.24676583301334176,
+      "total_seconds": 0.30015570801333524
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字。随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 11,
+    "last_segment_end": 54.18
+  },
+  {
+    "fixture": "chinese",
+    "round": 3,
+    "engine": "sensevoice-mlx",
+    "duration": 54.1854375,
+    "timing_kind": "ctc",
+    "timings": {
+      "decode_seconds": 0.05519604199798778,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 0.2616459160053637,
+      "total_seconds": 0.31808195800113026
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字。随后生成带有时间信息的字母，我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销程序应该保留已经加载的模型，处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时，保留每一段在原始视频中的时间，字幕不能只是把每30秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字，今天下午3点开会，预算是1250元，明天上午9点半出发，最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.04583333333333333,
+    "segment_count": 11,
+    "last_segment_end": 54.18
+  },
+  {
+    "fixture": "english",
+    "round": 0,
+    "engine": "qwen",
+    "duration": 108.1268125,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.06492137500026729,
+      "load_seconds": 1.170864833999076,
+      "transcribe_seconds": 2.6670743330032565,
+      "total_seconds": 3.905165208998369
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool. The goal was simple: people should be able to turn a long conversation into readable text without waiting for a long time. Before changing the program, the team decided to measure its current performance. They prepared a short recording with clear speech, ordinary vocabulary, and natural pauses between sentences. Every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript. The first experiment processed the entire recording as one continuous sequence. The second experiment divided the recording into smaller sections and processed those sections one after another. The third experiment processed several sections together. This made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete. For that reason, the engineers checked the beginning, the middle, and the end of every transcript. They also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary. Silence near a boundary provided a better place to divide the recording. After reviewing the measurements, the team chose a practical default for the computer on the desk. They kept a command line option for people who wanted to use less memory or compare different settings. Short recordings still worked normally, while longer recordings could benefit from processing several sections together. Finally, they wrote down the exact command used for the experiment. This would help the next person repeat the measurement with a different recording. The final report included the processing time and the limitations of the test. With those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.0,
+    "segment_count": 4,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 1,
+    "engine": "qwen",
+    "duration": 108.1268125,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.07283458299934864,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 2.64334104199952,
+      "total_seconds": 2.718250125006307
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool. The goal was simple: people should be able to turn a long conversation into readable text without waiting for a long time. Before changing the program, the team decided to measure its current performance. They prepared a short recording with clear speech, ordinary vocabulary, and natural pauses between sentences. Every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript. The first experiment processed the entire recording as one continuous sequence. The second experiment divided the recording into smaller sections and processed those sections one after another. The third experiment processed several sections together. This made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete. For that reason, the engineers checked the beginning, the middle, and the end of every transcript. They also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary. Silence near a boundary provided a better place to divide the recording. After reviewing the measurements, the team chose a practical default for the computer on the desk. They kept a command line option for people who wanted to use less memory or compare different settings. Short recordings still worked normally, while longer recordings could benefit from processing several sections together. Finally, they wrote down the exact command used for the experiment. This would help the next person repeat the measurement with a different recording. The final report included the processing time and the limitations of the test. With those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.0,
+    "segment_count": 4,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 2,
+    "engine": "qwen",
+    "duration": 108.1268125,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.06996658300340641,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 2.639135791003355,
+      "total_seconds": 2.7112964160041884
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool. The goal was simple: people should be able to turn a long conversation into readable text without waiting for a long time. Before changing the program, the team decided to measure its current performance. They prepared a short recording with clear speech, ordinary vocabulary, and natural pauses between sentences. Every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript. The first experiment processed the entire recording as one continuous sequence. The second experiment divided the recording into smaller sections and processed those sections one after another. The third experiment processed several sections together. This made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete. For that reason, the engineers checked the beginning, the middle, and the end of every transcript. They also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary. Silence near a boundary provided a better place to divide the recording. After reviewing the measurements, the team chose a practical default for the computer on the desk. They kept a command line option for people who wanted to use less memory or compare different settings. Short recordings still worked normally, while longer recordings could benefit from processing several sections together. Finally, they wrote down the exact command used for the experiment. This would help the next person repeat the measurement with a different recording. The final report included the processing time and the limitations of the test. With those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.0,
+    "segment_count": 4,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "english",
+    "round": 3,
+    "engine": "qwen",
+    "duration": 108.1268125,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.0700151249911869,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 2.641820999997435,
+      "total_seconds": 2.714211707992945
+    },
+    "text": "On Monday morning, the engineering team met in a quiet room to discuss a new recording tool. The goal was simple: people should be able to turn a long conversation into readable text without waiting for a long time. Before changing the program, the team decided to measure its current performance. They prepared a short recording with clear speech, ordinary vocabulary, and natural pauses between sentences. Every version of the program would receive exactly the same recording. The team would compare the total processing time, the amount of memory used, and the words that appeared in the final transcript. The first experiment processed the entire recording as one continuous sequence. The second experiment divided the recording into smaller sections and processed those sections one after another. The third experiment processed several sections together. This made it possible to separate the effect of shorter sections from the effect of parallel processing. A faster program is useful only when the output remains complete. For that reason, the engineers checked the beginning, the middle, and the end of every transcript. They also looked for missing phrases, repeated sentences, and words that might have been cut at a section boundary. Silence near a boundary provided a better place to divide the recording. After reviewing the measurements, the team chose a practical default for the computer on the desk. They kept a command line option for people who wanted to use less memory or compare different settings. Short recordings still worked normally, while longer recordings could benefit from processing several sections together. Finally, they wrote down the exact command used for the experiment. This would help the next person repeat the measurement with a different recording. The final report included the processing time and the limitations of the test. With those results in hand, the team could judge whether the change had actually improved the tool.",
+    "error_rate": 0.0,
+    "segment_count": 4,
+    "last_segment_end": 108.1268125
+  },
+  {
+    "fixture": "chinese",
+    "round": 0,
+    "engine": "qwen",
+    "duration": 54.1854375,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.06201850000070408,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 1.4094764589972328,
+      "total_seconds": 1.4724329160089837
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母。我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销，程序应该保留已经加载的模型。处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时保留每一段在原始视频中的时间。字幕不能只是把每三十秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字：今天下午三点开会，预算是一千二百五十元，明天上午九点半出发。最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.004166666666666667,
+    "segment_count": 2,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 1,
+    "engine": "qwen",
+    "duration": 54.1854375,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.052549166008247994,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 1.415226958997664,
+      "total_seconds": 1.4687185410002712
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母。我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销，程序应该保留已经加载的模型。处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时保留每一段在原始视频中的时间。字幕不能只是把每三十秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字：今天下午三点开会，预算是一千二百五十元，明天上午九点半出发。最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.004166666666666667,
+    "segment_count": 2,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 2,
+    "engine": "qwen",
+    "duration": 54.1854375,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.05550550000043586,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 1.441476291991421,
+      "total_seconds": 1.4979305419983575
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母。我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销，程序应该保留已经加载的模型。处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时保留每一段在原始视频中的时间。字幕不能只是把每三十秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字：今天下午三点开会，预算是一千二百五十元，明天上午九点半出发。最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.004166666666666667,
+    "segment_count": 2,
+    "last_segment_end": 54.185437500000006
+  },
+  {
+    "fixture": "chinese",
+    "round": 3,
+    "engine": "qwen",
+    "duration": 54.1854375,
+    "timing_kind": "chunk",
+    "timings": {
+      "decode_seconds": 0.054888291997485794,
+      "load_seconds": 0.0,
+      "transcribe_seconds": 1.432806625001831,
+      "total_seconds": 1.4885773339919979
+    },
+    "text": "今天我们测试这台电脑的中文语音识别速度，目标是把录音和视频中的声音转换成文字，随后生成带有时间信息的字母。我们关心实际完成任务需要多少时间，也关心识别结果是否完整。为了减少反复加载模型的开销，程序应该保留已经加载的模型。处理较长的视频时，需要先读取音轨，再按照安静的位置切分音频。同时保留每一段在原始视频中的时间。字幕不能只是把每三十秒的整段文字放在屏幕上，而应该在合适的位置断句。现在我们再检查几个数字：今天下午三点开会，预算是一千二百五十元，明天上午九点半出发。最后一句话用来确认程序没有在处理长录音时提前停止。",
+    "error_rate": 0.004166666666666667,
+    "segment_count": 2,
+    "last_segment_end": 54.185437500000006
+  }
+]

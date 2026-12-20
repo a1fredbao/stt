@@ -223,3 +223,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local model weights, Swift compilation and decoded PCM
+models/
+.build/
+.work/
+.uv-cache/
+.venv.previous/
+.venv-uv/
+
+# Downloaded research snapshots and generated benchmark media
+.benchmarks/*
+!.benchmarks/asr-selection.md
+!.benchmarks/stt-benchmark.py
+!.benchmarks/stt-benchmark-text.txt
+!.benchmarks/stt-benchmark-results.json
+!.benchmarks/stt-benchmark.wav
+!.benchmarks/backend-benchmark.py
+!.benchmarks/backend-results.json
+!.benchmarks/zh-reference.txt

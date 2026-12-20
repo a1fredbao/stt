@@ -1,0 +1,86 @@
+{
+  "repo": "FluidInference/sensevoice-small-coreml",
+  "revision": "74bdbe74b2258f25b5400db72f6cbfbef7c74ded",
+  "files": [
+    {
+      "path": "SenseVoicePreprocessor.mlmodelc/analytics/coremldata.bin",
+      "size": 243,
+      "oid": "683d47a37e94e92e1a46c690c218c4bdf251b52d",
+      "lfs": {
+        "oid": "5bdb0b132e48c7e852ec18eeba7e217b6cb7153e6a939ce76b5ed17242e956dd",
+        "size": 243,
+        "pointerSize": 128
+      }
+    },
+    {
+      "path": "SenseVoicePreprocessor.mlmodelc/coremldata.bin",
+      "size": 330,
+      "oid": "b39ec26a929634085f6e8ffc8836e179b7c9ada9",
+      "lfs": {
+        "oid": "e64cc73b2a9b01bad799a23874bc20dba3cf3342c23e3f60012c3e884f682944",
+        "size": 330,
+        "pointerSize": 128
+      }
+    },
+    {
+      "path": "SenseVoicePreprocessor.mlmodelc/model.mil",
+      "size": 15008,
+      "oid": "7a1bab3e6233c6d362553b23e08697060ebf2a25"
+    },
+    {
+      "path": "SenseVoicePreprocessor.mlmodelc/weights/weight.bin",
+      "size": 3037504,
+      "oid": "80313ab6910d9e207365939329391607422b1c19",
+      "lfs": {
+        "oid": "69c630a115da5e4db36ec41662f0b776c0ef33ec6776d86f8cdaaba022518396",
+        "size": 3037504,
+        "pointerSize": 132
+      }
+    },
+    {
+      "path": "SenseVoiceSmall.mlmodelc/analytics/coremldata.bin",
+      "size": 243,
+      "oid": "b906ce203f00c56347226d6c422ca02894ede0e3",
+      "lfs": {
+        "oid": "2dd2919d1ef534ecd4d0c9843dea078b0ad337e0918e692d9811cb16a31fb02b",
+        "size": 243,
+        "pointerSize": 128
+      }
+    },
+    {
+      "path": "SenseVoiceSmall.mlmodelc/coremldata.bin",
+      "size": 436,
+      "oid": "ab043ca25c991e90d2e026ac9cffd087af75c8b1",
+      "lfs": {
+        "oid": "8af6326236369150e5540e15996877a71b281e98cb9ede6b646c2f4b3d9be88c",
+        "size": 436,
+        "pointerSize": 128
+      }
+    },
+    {
+      "path": "SenseVoiceSmall.mlmodelc/model.mil",
+      "size": 1003095,
+      "oid": "de9191f2faab79b2c04c6c3c0a8feebc2552cddc"
+    },
+    {
+      "path": "SenseVoiceSmall.mlmodelc/weights/weight.bin",
+      "size": 468060094,
+      "oid": "c1b53973dde68d8ce53207de6c623353185cdd23",
+      "lfs": {
+        "oid": "f435f29513464bcda175e449fd72e28ef5183b963f116394a38eadbbc12ca694",
+        "size": 468060094,
+        "pointerSize": 134
+      }
+    },
+    {
+      "path": "config.json",
+      "size": 72,
+      "oid": "9eedecd40591056de71dc33813d902e1076f1ff5"
+    },
+    {
+      "path": "vocab.json",
+      "size": 352064,
+      "oid": "bc0021233d7c0891e2885233ef7ce16ba80be86d"
+    }
+  ]
+}

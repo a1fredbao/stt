@@ -1,49 +1,107 @@
 # STT
 
-使用 MLX Audio 和 `mlx-community/Qwen3-ASR-0.6B-8bit` 转录音频。
+Apple Silicon Mac 本地中英文语音转文字，接受音频或视频，可同时生成 SRT / ASS。默认使用 SenseVoiceSmall 的 Core ML / Apple Neural Engine 后端；保留 MLX SenseVoice 和 Qwen3-ASR，便于比较速度和识别结果。Python 负责解码、调度与输出，Swift 负责 Core ML 推理。
+
+## 安装
+
+需要 Apple Silicon、Xcode Command Line Tools、`ffmpeg` 和 `uv`；在本项目目录执行：
 
 ```sh
-.venv/bin/python stt.py audio.wav -l Chinese --stats
+uv sync --python 3.14 --extra mlx --frozen
+sh native/build.sh
+.venv/bin/python scripts/download_models.py
+./bin/stt "/absolute/path/录音.m4a" --lang zh --stats
 ```
 
-默认在约 30 秒附近的低能量位置切分音频，每批最多同时解码 4 段。MLX 使用 Apple Silicon 的 Metal GPU；实际吞吐比 CPU 是否满核更能反映性能。短于 30 秒的录音只有一段，通常没有批量提速。
-
-- `-l / --lang`：识别语言，默认 `English`。
-- `-b / --batch-size`：最大并行分段数，默认 `4`；内存紧张时可降低。
-- `--chunk-duration`：目标分段秒数，默认 `30`；切点会在附近寻找低能量位置。
-- `--stats`：在 stderr 输出模型加载与转录耗时，stdout 保持纯转录文本。
-
-切块会改变识别上下文。比较准确率或恢复原脚本的调度方式：
+`--extra mlx` 安装两个 MLX 备选后端。只使用 Core ML 时可省略该选项。下载脚本将模型保存在 `models/sensevoice-coreml`，重复执行会验证并跳过完整文件。网络需要 Hugging Face 镜像时：
 
 ```sh
-.venv/bin/python stt.py audio.wav --batch-size 1 --chunk-duration 1200
+HF_ENDPOINT=https://hf-mirror.com .venv/bin/python scripts/download_models.py
 ```
 
-模型原有的全音频生成预算为 8192 tokens，本次保留该设置；特别长的音频仍可能截断。
+Core ML 转换来自 `FluidInference/sensevoice-small-coreml`，版本固定为 `74bdbe74b2258f25b5400db72f6cbfbef7c74ded`；文件大小及校验值见 [模型清单](native/model-manifest.json)。下载时验证大文件 SHA-256 和普通 Git 文件对象校验值。运行器与模型来源、授权说明见 [native/README.md](native/README.md)。首次 Core ML 加载可能触发约一分钟的系统编译；缓存建立后，本机后续进程加载约 0.2 秒。
 
-## 性能验证
+项目使用 uv 管理的 Python 3.14，运行入口不需要 conda。模型、构建缓存及 PCM 临时文件分别保存在项目的 `models/`、`.build/`、`.work/`。
 
-在本机 Apple M1 Pro、16 GiB 内存，`mlx-audio 0.5.3` / `mlx 0.32.2` 上，用 108.13 秒英语合成录音离线测试。模型预热、音频预先解码后，每种配置运行三次，交替测试顺序。以下是推理阶段的中位数，不包含音频文件解码、模型加载和 Python 启动。
-
-| 配置 | 转录耗时 | MLX 峰值内存 | 样本词错误率 |
-| --- | ---: | ---: | ---: |
-| 原配置：单段、batch 1 | 3.642 s | 2.89 GiB | 0.32% |
-| 30 秒切块、batch 1 | 3.529 s | 2.12 GiB | 0.32% |
-| 30 秒切块、batch 4 | 2.480 s | 2.13 GiB | 0% |
-
-新默认配置在此样本上耗时减少约 32%，吞吐约为原来的 1.47 倍。词错误率忽略大小写和标点。该样本验证了完整性，不能代表真实录音、其他语言或连续讲话的准确率。
-
-基准脚本、语音、参考文本及逐轮结果保存在 `.benchmarks/`，可复现：
+## 使用
 
 ```sh
-.venv/bin/python .benchmarks/stt-benchmark.py baseline sequential batch4 --repeat 3
-.venv/bin/python -m unittest -v test_stt
+# 纯文本；诊断与 --stats 写 stderr
+./bin/stt "会议 video.mp4" --lang auto --stats
+
+# stdout 为 JSON，同时保存 SRT；.ass 扩展名生成 ASS
+./bin/stt "会议 video.mp4" --format json --subtitle-output "会议.srt"
+
+# 主输出保存为文件；此时不再向 stdout 输出同一份结果
+./bin/stt "会议 video.mp4" --format json --output "会议.json" --subtitle-output "会议.ass"
+
+# 直接输出字幕，或指定备选引擎
+./bin/stt "会议 video.mp4" --format srt --output "会议.srt"
+./bin/stt "会议 video.mp4" --engine qwen --lang zh --batch-size 4
+./bin/stt "meeting.wav" --engine sensevoice-mlx --lang en
 ```
 
-基准使用已缓存模型并启用离线模式。7 项回归检查在不加载 Metal / 模型权重的情况下执行已安装库的真实切块与批量调度代码，覆盖默认批量、参数覆盖、旧调度恢复、短音频、输出及参数验证。升级 `mlx-audio` 后若内部调度结构变化，需要同步调整测试。
+| 选项 | 行为 |
+| --- | --- |
+| `--engine auto` | 默认；检测到本地运行器与 Core ML 模型时使用 `sensevoice`，否则使用 `qwen` |
+| `--engine sensevoice / sensevoice-mlx / qwen` | 显式选择后端；显式选择失败会返回错误 |
+| `--lang auto / zh / en` | 默认自动识别；兼容 `Chinese`、`English` |
+| `--chunk-duration 30` | 连续切块并保留原始时间偏移，在上限附近寻找安静切点；SenseVoice 上限 30 秒 |
+| `--batch-size 4` | Qwen 每批块数，默认 4；内存紧张时降低 |
+| `--format text / json / srt / ass` | 主输出格式，默认 `text` |
+| `--subtitle-output FILE.srt / FILE.ass` | 在主输出以外另存字幕 |
 
-## uv Python 3.15 free-threaded
+MLX SenseVoice 优先读取 `models/sensevoice-mlx`，否则按模型仓库 `mlx-community/SenseVoiceSmall` 加载。基准使用固定 revision `8ddd966bd96243cff196422f81f0c5d955814792`，下载权重已按清单校验；自动仓库加载本身不固定 revision。Qwen 使用 `mlx-community/Qwen3-ASR-0.6B-8bit`，优先复用本机已缓存快照；初次使用需要下载模型。
 
-本机 uv 安装的版本是 `3.15.0b3` free-threading build，实际检查 `sys._is_gil_enabled()` 为 `False`。它的 ABI 是 `cp315t`。本项目使用的 `mlx==0.32.2` 没有匹配的 wheel，uv 的 wheel-only 安装预检失败。MLX `0.33.0` 已有对应 wheel，但放宽版本约束后，整套依赖的 wheel-only 预检仍被 `hf-xet` 等原生依赖阻塞。因此目前不能直接用该解释器替换现有环境；这项检查不排除自行升级、源码构建依赖的可能。
+SenseVoice 的 JSON `timing_kind: "ctc"` 表示按 60 ms 帧步长推导的近似 CTC 时间，经断句合并为字幕；Qwen 的 `"chunk"` 只有整块时间。两者都不是强制对齐或精确逐字时间，Qwen 字幕常是一整块文字。切块可能改变上下文与识别结果，正式字幕仍需检查和校对。长音频逐批重置 Qwen token 预算，达到单批上限或未覆盖整批时返回错误。
 
-关闭 GIL 本身不会把这段顺序脚本变成多线程。当前实测收益来自同一 GPU 上的原生批量解码；不需要为此更换解释器或复制多个模型进程。检查通过 uv 执行，未调用 conda 管理环境。
+## 程序接口
+
+`bin/stt` 可从最小环境启动：自行恢复 `HOME`、设置 `PATH`，并使用项目的 `.venv/bin/python`。外部脚本应使用其绝对路径及参数数组，避免 shell 字符串拼接。
+
+`--format json` 成功返回退出码 0 及单个对象：`{schema_version:1,ok:true,input,engine,language,text,segments,artifacts,timings,timing_kind}`。`segments` 项为 `{start,end,text}`，单位秒；`artifacts.subtitle` 是另存字幕的绝对路径。`timings` 包含解码、加载、识别与总耗时。失败返回非零退出码及 `{schema_version:1,ok:false,error:{code,message}}`。主输出和字幕采用同目录临时文件加原子替换，拒绝输入与输出使用相同路径。
+
+批量任务可保持进程和模型常驻，避免重复启动、加载：
+
+```sh
+./bin/stt --serve
+```
+
+stdin 每行发送一个 JSON 请求；stdout 每行返回一个 JSON 结果并立即 flush，保留请求 `id`。请求失败会返回错误对象，然后继续下一行；stdin EOF 退出。模型按后端缓存，重复请求会复用：
+
+```json
+{"id":"video-1","input":"/absolute/video.mp4","engine":"auto","language":"zh","subtitle_output":"/absolute/video.srt","batch_size":4,"chunk_duration":30,"output":"/absolute/video.json"}
+```
+
+除 `input` 外各字段均可省略。`output` 保存 JSON，JSONL 响应仍会写 stdout。IINA 的示例插件、安装方式及协议细节见 [iina/README.md](iina/README.md)；尚未安装到用户目录或在 IINA GUI 中实机验收。示例会生成并加载当前媒体的字幕，切换视频后不会将旧任务字幕加载到新媒体。
+
+## 本机验证
+
+Apple M1 Pro、16 GiB，uv Python 3.14.6，108.13 秒英语和 54.19 秒普通话合成语音。每个引擎在独立进程中加载并常驻模型，排除第 0 次预热后取 3 次中位数。下表“推理”不含模型加载、ffmpeg 解码和 Python 启动；“总计”包含解码与调度，不包含进程启动。
+
+| 引擎 | 英语推理 / 总计 | 中文推理 / 总计 | 英语 WER | 中文原始 CER |
+| --- | ---: | ---: | ---: | ---: |
+| Core ML SenseVoice | 0.453 / 0.518 s | 0.226 / 0.279 s | 0.64% | 4.58% |
+| MLX SenseVoice | 0.521 / 0.589 s | 0.262 / 0.318 s | 0.32% | 4.58% |
+| MLX Qwen | 2.642 / 2.714 s | 1.433 / 1.489 s | 0% | 0.42% |
+
+在这两段录音上，Core ML 推理约为当前 Qwen 的 5.8 / 6.3 倍吞吐。中文原始 CER 将“30”和“三十”等 ITN 数字写法算作不同字符，因此不能直接把两者差额理解为听写准确率差额；各后端都出现过“字幕”识别为“字母”。这两个合成样本不能代表口音、噪声、多人对话或真实视频质量，也不能证明该后端在所有场景最快。
+
+逐轮结果与全文见 [.benchmarks/backend-results.json](.benchmarks/backend-results.json)。开发前检查点 `479a8ba` 保留旧实现；旧 Python 3.12 环境的 Qwen 基准从单段 3.642 秒降至批量 2.480 秒，原始数据保留在 `.benchmarks/stt-benchmark-results.json`，不与本轮不同环境数据混作同一次实验。
+
+复现测试和性能比较：
+
+```sh
+.venv/bin/python -m unittest discover -v
+.venv/bin/python .benchmarks/backend-benchmark.py --engines sensevoice sensevoice-mlx qwen --repeat 3
+
+# 已保留中文参考稿和样本；重新合成后再运行基准
+say -v Tingting -r 190 -f .benchmarks/zh-reference.txt -o .benchmarks/zh-synth.aiff
+ffmpeg -y -i .benchmarks/zh-synth.aiff -ar 16000 -ac 1 .benchmarks/zh-synth.wav
+```
+
+43 项回归检查通过，覆盖参数及 JSONL 协议、错误恢复、原子写入、长音频完整性、切块偏移、Qwen 自动语言批量输出与字幕格式；原生运行器另有真实模型验证。字幕时间仍是近似值，不能用“最后一个时间戳到达音频末尾”代替逐句准确率验证。
+
+## Free-Threaded Python
+
+本机 uv 安装的 free-threaded Python 为 `3.15.0b3`，`sys._is_gil_enabled()` 为 `False`，ABI 是 `cp315t`。本项目锁定的 MLX 0.32.2 没有对应 wheel；MLX 0.33.0 虽有该 wheel，整套依赖的 wheel-only 预检仍被 `hf-xet` 等原生依赖阻塞。关闭 GIL 不会自动并行顺序代码；本次可测收益来自原生推理后端、批处理及模型复用，未将 Python 3.15 free-threaded 作为运行依赖。
