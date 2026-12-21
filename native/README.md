@@ -96,6 +96,6 @@ persistent JSONL protocol, strict input validation, and CTC timing spans.
 
 References:
 
-- https://github.com/FunAudioLLM/SenseVoice
-- https://github.com/FluidInference/FluidAudio
-- https://huggingface.co/FluidInference/sensevoice-small-coreml
+- <https://github.com/FunAudioLLM/SenseVoice>
+- <https://github.com/FluidInference/FluidAudio>
+- <https://huggingface.co/FluidInference/sensevoice-small-coreml>
