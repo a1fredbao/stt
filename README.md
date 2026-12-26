@@ -41,15 +41,15 @@ Core ML 转换来自 `FluidInference/sensevoice-small-coreml`，版本固定为 
 ./bin/stt "meeting.wav" --engine sensevoice-mlx --lang en
 ```
 
-| 选项 | 行为 |
-| --- | --- |
-| `--engine auto` | 默认；检测到本地运行器与 Core ML 模型时使用 `sensevoice`，否则使用 `qwen` |
-| `--engine sensevoice / sensevoice-mlx / qwen` | 显式选择后端；显式选择失败会返回错误 |
-| `--lang auto / zh / en` | 默认自动识别；兼容 `Chinese`、`English` |
-| `--chunk-duration 30` | 连续切块并保留原始时间偏移，在上限附近寻找安静切点；SenseVoice 上限 30 秒 |
-| `--batch-size 4` | Qwen 每批块数，默认 4；内存紧张时降低 |
-| `--format text / json / srt / ass` | 主输出格式，默认 `text` |
-| `--subtitle-output FILE.srt / FILE.ass` | 在主输出以外另存字幕 |
+| 选项                                          | 行为                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------- |
+| `--engine auto`                               | 默认；检测到本地运行器与 Core ML 模型时使用 `sensevoice`，否则使用 `qwen` |
+| `--engine sensevoice / sensevoice-mlx / qwen` | 显式选择后端；显式选择失败会返回错误                                      |
+| `--lang auto / zh / en`                       | 默认自动识别；兼容 `Chinese`、`English`                                   |
+| `--chunk-duration 30`                         | 连续切块并保留原始时间偏移，在上限附近寻找安静切点；SenseVoice 上限 30 秒 |
+| `--batch-size 4`                              | Qwen 每批块数，默认 4；内存紧张时降低                                     |
+| `--format text / json / srt / ass`            | 主输出格式，默认 `text`                                                   |
+| `--subtitle-output FILE.srt / FILE.ass`       | 在主输出以外另存字幕                                                      |
 
 MLX SenseVoice 优先读取 `models/sensevoice-mlx`，否则按模型仓库 `mlx-community/SenseVoiceSmall` 加载。基准使用固定 revision `8ddd966bd96243cff196422f81f0c5d955814792`，下载权重已按清单校验；自动仓库加载本身不固定 revision。Qwen 使用 `mlx-community/Qwen3-ASR-0.6B-8bit`，优先复用本机已缓存快照；初次使用需要下载模型。
 
@@ -75,15 +75,117 @@ stdin 每行发送一个 JSON 请求；stdout 每行返回一个 JSON 结果并�
 
 除 `input` 外各字段均可省略。`output` 保存 JSON，JSONL 响应仍会写 stdout。IINA 的示例插件、安装方式及协议细节见 [iina/README.md](iina/README.md)；尚未安装到用户目录或在 IINA GUI 中实机验收。示例会生成并加载当前媒体的字幕，切换视频后不会将旧任务字幕加载到新媒体。
 
+## MCP
+
+MCP 服务使用官方 Python SDK `mcp==2.4.1`，通过 stdio 供本机客户端调用。先安装可选依赖：
+
+```sh
+uv sync --extra mcp --extra mlx --frozen
+```
+
+只使用 Core ML 时省略 `--extra mlx`；原生运行器与 Core ML 模型的准备方式见前面的“安装”。`bin/stt-mcp` 使用项目的 `.venv/bin/python`，并设置桌面客户端所需的 `PATH`，可以从其他工作目录启动。
+
+将以下配置合并到客户端的 MCP JSON 中；仓库同时提供模板 [mcp.json](mcp.json)。请把占位路径 `/absolute/path/to/stt` 替换为仓库的实际绝对路径，不要在公开配置中写入个人主目录。
+
+```json
+{
+  "mcpServers": {
+    "stt": {
+      "command": "/absolute/path/to/stt/bin/stt-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Codex 使用 TOML，可在其配置中添加：
+
+```toml
+[mcp_servers.stt]
+command = "/absolute/path/to/stt/bin/stt-mcp"
+args = []
+```
+
+服务提供四个工具。所有文件路径都使用本机绝对路径，不接受音视频 URL；带参数的工具都将字段放在 `params` 对象中。
+
+| 工具                    | 用途                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| `stt_get_status`        | 无参数；检查 ffmpeg、后端依赖、默认与已加载引擎、缓存数量，不加载模型或下载文件 |
+| `stt_transcribe`        | 识别音视频，返回 `transcript_id`、全文预览、首批分段和耗时；不写转录输出文件    |
+| `stt_get_transcript`    | 用 `transcript_id` 和分页参数读取已缓存的分段，不重复识别                       |
+| `stt_export_transcript` | 将完整缓存结果保存为 TXT、JSON、SRT 或 ASS，不受预览和分页限制                  |
+
+可先调用 `stt_get_status`，参数为 `{}`，再按以下三步完成转录、分页与导出。下列 JSON 是传给工具的 arguments。
+
+1. 调用 `stt_transcribe`：
+
+   ```json
+   {
+     "params": {
+       "input_path": "/absolute/path/会议.mp4",
+       "engine": "auto",
+       "language": "zh",
+       "limit": 50
+     }
+   }
+   ```
+
+   `engine` 可选 `auto`、`sensevoice`、`sensevoice-mlx`、`qwen`，`language` 可选 `auto`、`zh`、`en`。默认 `batch_size` 为 4，`chunk_duration` 为 30 秒；SenseVoice 要求后者不超过 30。MLX 后端首次使用可能下载模型。
+
+2. 如果返回 `has_more: true`，调用 `stt_get_transcript`，将返回的 `transcript_id` 和 `next_offset` 填入；继续分页直到 `has_more` 为 `false`：
+
+   ```json
+   {
+     "params": {
+       "transcript_id": "stt-替换为上一步返回的ID",
+       "offset": 50,
+       "limit": 50
+     }
+   }
+   ```
+
+   全文 `text` 默认最多预览 20,000 字符，超出时 `text_truncated` 为 `true`；`max_text_chars` 可在 100–100,000 之间调整。`segments` 默认每页 50 条，`limit` 最多 200。分页只移动分段位置，`text` 始终是从开头截取的预览；需要完整文字时使用导出。
+
+3. 调用 `stt_export_transcript` 保存完整字幕：
+
+   ```json
+   {
+     "params": {
+       "transcript_id": "stt-替换为上一步返回的ID",
+       "output_path": "/absolute/path/会议.srt",
+       "format": "srt"
+     }
+   }
+   ```
+
+   `format` 可选 `text`、`json`、`srt`、`ass`；TXT 使用 `text`。导出会创建父目录，默认拒绝覆盖已有文件；需要替换时显式传入 `"overwrite": true`。SRT / ASS 的文件扩展名必须与格式一致，源音视频文件始终受到保护。无需读完分页即可导出全部结果。
+
+模型会在服务进程内复用，推理按顺序执行。服务仅保留最近使用的 8 条完整转录结果；结果被淘汰或服务重启后，原 `transcript_id` 失效，需要重新转录。需要长期保留的结果应及时导出。SenseVoice 的 `ctc` 时间和 Qwen 的 `chunk` 时间均为近似值，字幕仍需检查和校对。
+
+可从项目目录使用 MCP Inspector 检查工具列表与调用结果：
+
+```sh
+npx @modelcontextprotocol/inspector ./bin/stt-mcp
+```
+
+也可运行真实 stdio 子进程检查。脚本从最小环境和其他工作目录启动服务，验证工具发现、参数错误及新旧协议连接；传入样本时还会检查实际识别、分页和四种格式导出：
+
+```sh
+.venv/bin/python scripts/check_mcp.py
+.venv/bin/python scripts/check_mcp.py --sample .benchmarks/stt-benchmark.wav
+```
+
+固定样本的 10 个只读评估题见 [evaluations/stt_mcp.xml](evaluations/stt_mcp.xml)，复现条件与工具调用方式见 [评估说明](evaluations/README.md)。标准答案已通过真实 MCP 调用核验；尚未运行 LLM 自主作答的评估 harness。
+
 ## 本机验证
 
 Apple M1 Pro、16 GiB，uv Python 3.14.6，108.13 秒英语和 54.19 秒普通话合成语音。每个引擎在独立进程中加载并常驻模型，排除第 0 次预热后取 3 次中位数。下表“推理”不含模型加载、ffmpeg 解码和 Python 启动；“总计”包含解码与调度，不包含进程启动。
 
-| 引擎 | 英语推理 / 总计 | 中文推理 / 总计 | 英语 WER | 中文原始 CER |
-| --- | ---: | ---: | ---: | ---: |
-| Core ML SenseVoice | 0.453 / 0.518 s | 0.226 / 0.279 s | 0.64% | 4.58% |
-| MLX SenseVoice | 0.521 / 0.589 s | 0.262 / 0.318 s | 0.32% | 4.58% |
-| MLX Qwen | 2.642 / 2.714 s | 1.433 / 1.489 s | 0% | 0.42% |
+| 引擎               | 英语推理 / 总计 | 中文推理 / 总计 | 英语 WER | 中文原始 CER |
+| ------------------ | --------------: | --------------: | -------: | -----------: |
+| Core ML SenseVoice | 0.453 / 0.518 s | 0.226 / 0.279 s |    0.64% |        4.58% |
+| MLX SenseVoice     | 0.521 / 0.589 s | 0.262 / 0.318 s |    0.32% |        4.58% |
+| MLX Qwen           | 2.642 / 2.714 s | 1.433 / 1.489 s |       0% |        0.42% |
 
 在这两段录音上，Core ML 推理约为当前 Qwen 的 5.8 / 6.3 倍吞吐。中文原始 CER 将“30”和“三十”等 ITN 数字写法算作不同字符，因此不能直接把两者差额理解为听写准确率差额；各后端都出现过“字幕”识别为“字母”。这两个合成样本不能代表口音、噪声、多人对话或真实视频质量，也不能证明该后端在所有场景最快。
 
@@ -100,7 +202,7 @@ say -v Tingting -r 190 -f .benchmarks/zh-reference.txt -o .benchmarks/zh-synth.a
 ffmpeg -y -i .benchmarks/zh-synth.aiff -ar 16000 -ac 1 .benchmarks/zh-synth.wav
 ```
 
-43 项回归检查通过，覆盖参数及 JSONL 协议、错误恢复、原子写入、长音频完整性、切块偏移、Qwen 自动语言批量输出与字幕格式；原生运行器另有真实模型验证。字幕时间仍是近似值，不能用“最后一个时间戳到达音频末尾”代替逐句准确率验证。
+58 项回归检查通过，覆盖参数及 JSONL 协议、错误恢复、原子写入、长音频完整性、切块偏移、Qwen 自动语言批量输出与字幕格式，以及 MCP 分页、并发串行化、导出保护和取消清理；原生运行器与 MCP 均有真实模型验证。运行完整测试需要安装 `mlx` 和 `mcp` 两个 extra。字幕时间仍是近似值，不能用“最后一个时间戳到达音频末尾”代替逐句准确率验证。
 
 ## Free-Threaded Python
 

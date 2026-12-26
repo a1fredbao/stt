@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<evaluation>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。录音依次介绍三种实验，按出现顺序编号1、2、3。为了分别考察“把整段改为较短分段”和“同时处理多个分段”的独立影响，应依次比较哪两组实验？每组编号由小到大以半角连字符连接，两组按上述顺序以半角分号连接；只输出这个字符串。</question>
+    <answer>1-2;2-3</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。对照早期的比较指标和后来的完整性检查：查找缺失短语、重复句子、在切分位置被截断的词，直接验证的是哪项早期指标？从“处理总时间”“内存占用”“最终转录文字”中选择，只输出选项原文。</question>
+    <answer>最终转录文字</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。团队为希望节省内存或对比设置的人保留了一个用户入口，随后说明短录音仍正常、长录音能受益。请把这段长录音收益说明与前面的三种实验对应：受益方法对应按出现顺序编号的第几种实验？只输出阿拉伯数字。</question>
+    <answer>3</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。对照实验公平性的安排与结尾的复现说明，判断：“既然本次不同程序版本必须接收同一份录音，团队后来就禁止下一位复测者改用其他录音。”只输出True或False。</question>
+    <answer>False</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。为制作章节标记，定位两处分段：一处说明边界附近的安静位置更适合切分；另一处明确说出为方便后人复测而记下的实验操作指令。前者取直接提到安静位置的分段，后者取直接说出所记录对象的分段。用后者start减前者start，以秒为单位保留两位小数，只输出数字。</question>
+    <answer>23.08</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。为检查过长字幕，请读完全部分页，仅考虑text至少包含一个英文字母或数字的分段，按end-start比较时长。最长分段的start是多少秒？若并列取start最早的一段；保留两位小数，只输出数字。</question>
+    <answer>18.96</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。为清理没有实质文字的字幕，请读完全部分页，排除text完全不含英文字母和数字的分段，然后与total_segments核对。剩余多少条分段？只输出整数。</question>
+    <answer>31</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。为检查字幕断档，请按返回顺序读完所有分页，计算每对相邻分段的“后一段start减前一段end”，包括纯标点分段，但不计算文件开头和结尾。最大间隙是多少秒？保留两位小数，只输出数字。</question>
+    <answer>0.72</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。为估算字幕时间区间的覆盖比例，请读完全部分页，把每段end-start相加，纯标点的零时长段照常计入，再除以返回的音频duration并乘100。这里计算的是返回分段的时间区间占比。结果保留一位小数，不加百分号，只输出数字。</question>
+    <answer>93.1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>仅使用STT MCP只读工具。先调用stt_get_status获取project_dir，再转录{project_dir}/.benchmarks/stt-benchmark.wav，固定engine=sensevoice、language=en、chunk_duration=30、limit=5、max_text_chars=100。用本题返回的transcript_id和next_offset调用stt_get_transcript分页，每页仍用limit=5、max_text_chars=100；不要依赖截断的顶层text，不要导出或写文件。录音先解释三种实验如何区分较短分段与并行处理的影响，随后转向“速度优化只有在输出完整时才有价值”的质量要求。请对照转折前后的连续分页，返回首次表达这一完整性前提的分段start，保留两位小数，只输出数字。</question>
+    <answer>53.98</answer>
+  </qa_pair>
+</evaluation>

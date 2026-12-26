@@ -1,8 +1,8 @@
 {
   "name": "Local STT",
-  "identifier": "local.alfred.stt",
+  "identifier": "local.mac-local-stt",
   "version": "0.1.0",
-  "author": {"name": "Alfred"},
+  "author": {"name": "mac-local-stt contributors"},
   "description": "Generate local speech subtitles with the STT command.",
   "entry": "main.js",
   "permissions": ["file-system", "show-osd"]

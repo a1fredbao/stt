@@ -1,0 +1,15 @@
+#!/bin/sh
+# Use the project environment even when launched by a desktop MCP client.
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ ! -x "$PROJECT_DIR/.venv/bin/python" ]; then
+    echo "STT environment missing. Run: uv sync --extra mcp --frozen" >&2
+    exit 1
+fi
+if [ -z "${HOME:-}" ]; then
+    STT_USER_HOME=$("$PROJECT_DIR/.venv/bin/python" -c 'import os,pwd; print(pwd.getpwuid(os.getuid()).pw_dir)')
+    export HOME="$STT_USER_HOME"
+fi
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export PYTHONUTF8=1
+exec "$PROJECT_DIR/.venv/bin/python" "$PROJECT_DIR/stt_mcp.py" "$@"

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stt": {
+      "command": "/absolute/path/to/stt/bin/stt-mcp",
+      "args": []
+    }
+  }
+}

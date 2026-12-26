@@ -61,7 +61,7 @@ def new_session():
     return Session()
 
 
-def atomic_write(path, content):
+def atomic_write(path, content, *, overwrite=True):
     path = Path(path).expanduser().resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
@@ -69,7 +69,12 @@ def atomic_write(path, content):
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, prefix=".stt-", delete=False) as stream:
             temporary = Path(stream.name)
             stream.write(content)
-        os.replace(temporary, path)
+        if overwrite:
+            os.replace(temporary, path)
+        else:
+            # A hard link publishes the complete file without replacing a
+            # destination created between the existence check and this write.
+            os.link(temporary, path)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

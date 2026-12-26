@@ -3,7 +3,7 @@
 `bin/stt` 是给 IINA 等外部程序使用的入口。先按项目 README 准备运行环境、模型并在终端完成一次转录，再启用示例插件。这里只提供插件文件，不会自动修改 IINA 设置或安装插件。
 
 ```sh
-"/Users/alfred/Desktop/Tools/CommandLineTools/stt/bin/stt" \
+"/absolute/path/to/stt/bin/stt" \
   "/absolute/path/中文 video.mp4" \
   --engine auto --lang auto --format json \
   --subtitle-output "/absolute/path/中文 video.srt"
@@ -34,13 +34,13 @@
 
 `stt.iinaplugin` 在 IINA 的 Plugin 菜单添加“Generate speech subtitles”和“Show generated subtitle files”。它读取当前本地音视频，异步运行 CLI，成功后通过 `core.subtitle.loadTrack()` 加载字幕。切换媒体后，旧任务只保留生成文件，不把字幕加载到新媒体。
 
-1. 检查 `stt.iinaplugin/main.js` 顶部的 `projectDirectory`。默认是 `~/Desktop/Tools/CommandLineTools/stt`；可在这里选择引擎、语言和 SRT/ASS。
+1. 检查 `stt.iinaplugin/main.js` 顶部的 `projectDirectory`，把占位路径 `/absolute/path/to/stt` 改成仓库的实际绝对路径；可在这里选择引擎、语言和 SRT/ASS。
 2. 使用已启用插件系统的 IINA。本机的 IINA 已包含 `iina-plugin` CLI。本示例按公开插件 API 编写，未在 IINA GUI 中实机验收。
 3. 若 IINA 装在 `/Applications`，可自行从项目目录运行以下命令，建立开发插件链接，再在 IINA 插件设置里启用它：
 
    ```sh
    /Applications/IINA.app/Contents/MacOS/iina-plugin link \
-     "/Users/alfred/Desktop/Tools/CommandLineTools/stt/iina/stt.iinaplugin"
+     "/absolute/path/to/stt/iina/stt.iinaplugin"
    ```
 
 插件声明 `file-system`（执行 CLI、读写文件）和 `show-osd`（显示进度）权限。字幕写入 IINA 为插件提供的持久 `@data` 目录；可用菜单在 Finder 查看。每次任务保留独立文件，按需手工清理。插件每个播放窗口最多执行一个任务；多个窗口仍可分别启动任务。

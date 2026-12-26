@@ -7,6 +7,7 @@ dependencies = ["numpy==2.5.3"]
 
 [project.optional-dependencies]
 mlx = ["mlx-audio==0.5.3", "mlx==0.32.2", "huggingface-hub==1.31.0", "transformers==5.17.0", "sentencepiece>=0.2.1", "httpx[socks]>=0.28,<1"]
+mcp = ["mcp==2.4.1"]
 
 [tool.uv]
 package = false

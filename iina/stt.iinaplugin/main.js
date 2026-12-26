@@ -1,10 +1,8 @@
 /* IINA main entry; requires the plugin API and the project's bin/stt launcher. */
 const { core, menu, mpv, utils, console: log } = iina;
 
-// Change this if the project moves. resolvePath expands ~ inside IINA.
-const projectDirectory = utils.resolvePath(
-	"~/Desktop/Tools/CommandLineTools/stt",
-);
+// Replace this placeholder with the local repository's absolute path.
+const projectDirectory = "/absolute/path/to/stt";
 const executable = projectDirectory + "/bin/stt";
 const engine = "auto"; // auto | sensevoice | qwen
 const language = "auto"; // auto | zh | en
