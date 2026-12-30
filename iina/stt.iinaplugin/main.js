@@ -4,7 +4,7 @@ const { core, menu, mpv, utils, console: log } = iina;
 // Replace this placeholder with the local repository's absolute path.
 const projectDirectory = "/absolute/path/to/stt";
 const executable = projectDirectory + "/bin/stt";
-const engine = "auto"; // auto | sensevoice | qwen
+const engine = "auto"; // auto | sensevoice | sensevoice-mlx | qwen | tinyasr
 const language = "auto"; // auto | zh | en
 const subtitleFormat = "srt"; // srt | ass
 let busy = false;

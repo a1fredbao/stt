@@ -23,7 +23,7 @@ def success(result):
     return result.structured_content
 
 
-async def check(samples: list[Path]) -> dict:
+async def check(samples: list[Path], engine: str = "sensevoice") -> dict:
     # No inherited shell, HOME, conda or project working directory.
     params = StdioServerParameters(command="/usr/bin/env",
                                    args=["-i", str(ROOT / "bin/stt-mcp")], cwd="/tmp")
@@ -40,7 +40,7 @@ async def check(samples: list[Path]) -> dict:
         assert invalid.is_error
         for sample in samples:
             transcript = success(await client.call_tool("stt_transcribe", {
-                "params": {"input_path": str(sample.resolve()), "engine": "sensevoice", "limit": 1},
+                "params": {"input_path": str(sample.resolve()), "engine": engine, "limit": 1},
             }))
             assert transcript["text"]
             assert len(transcript["segments"]) <= 1
@@ -83,9 +83,11 @@ async def check(samples: list[Path]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", type=Path, action="append", default=[],
-                        help="Local audio/video to transcribe with Core ML; may be repeated.")
+                        help="Local audio/video to transcribe; may be repeated.")
+    parser.add_argument("--engine", choices=("auto", "sensevoice", "sensevoice-mlx", "qwen", "tinyasr"), default="sensevoice",
+                        help="Engine for model inference checks (default: sensevoice).")
     options = parser.parse_args()
-    print(json.dumps(asyncio.run(check(options.sample)), ensure_ascii=False, indent=2))
+    print(json.dumps(asyncio.run(check(options.sample, options.engine)), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

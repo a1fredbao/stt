@@ -9,7 +9,7 @@
   --subtitle-output "/absolute/path/中文 video.srt"
 ```
 
-输入和输出均传绝对路径。`--engine` 支持 `auto`、`sensevoice`、`qwen`；`--lang` 支持 `auto`、`zh`、`en`。字幕路径扩展名选择 `.srt` 或 `.ass`。需要保留 JSON 时，可另外加 `--output /absolute/path/result.json`。
+输入和输出均传绝对路径。`--engine` 支持 `auto`、`sensevoice`、`sensevoice-mlx`、`qwen` 和 `tinyasr`。安装 TinyASR 后，可在插件顶部把 `engine` 设为 `"tinyasr"`。`--lang` 支持 `auto`、`zh`、`en`。字幕路径扩展名选择 `.srt` 或 `.ass`。需要保留 JSON 时，可另外加 `--output /absolute/path/result.json`。
 
 成功时退出码为 `0`，stdout 是一个 JSON 对象；诊断信息写 stderr。调用方应先检查退出码、`ok` 和 `schema_version`，再读取 `artifacts.subtitle`。
 
@@ -28,20 +28,29 @@
 }
 ```
 
-这些数值仅用于说明 JSON 结构。`timing_kind: "ctc"` 是由 CTC 帧推导的近似时间，`"chunk"` 是音频分块时间；两者都不代表经过人工校正的逐字字幕对齐。失败时返回非零退出码以及 `{"schema_version":1,"ok":false,"error":{"code":"…","message":"…"}}`。
+这些数值仅用于说明 JSON 结构。`timing_kind: "ctc"` 是由 CTC 帧推导的近似时间，`"chunk"` 是音频分块时间，`"word"` 是 TinyASR 估算的英文词或中文字符时间。失败时返回非零退出码以及 `{"schema_version":1,"ok":false,"error":{"code":"…","message":"…"}}`。
 
 ## 示例插件
 
 `stt.iinaplugin` 在 IINA 的 Plugin 菜单添加“Generate speech subtitles”和“Show generated subtitle files”。它读取当前本地音视频，异步运行 CLI，成功后通过 `core.subtitle.loadTrack()` 加载字幕。切换媒体后，旧任务只保留生成文件，不把字幕加载到新媒体。
 
 1. 检查 `stt.iinaplugin/main.js` 顶部的 `projectDirectory`，把占位路径 `/absolute/path/to/stt` 改成仓库的实际绝对路径；可在这里选择引擎、语言和 SRT/ASS。
-2. 使用已启用插件系统的 IINA。本机的 IINA 已包含 `iina-plugin` CLI。本示例按公开插件 API 编写，未在 IINA GUI 中实机验收。
-3. 若 IINA 装在 `/Applications`，可自行从项目目录运行以下命令，建立开发插件链接，再在 IINA 插件设置里启用它：
+2. IINA 设置里的“安装本地插件…”只接受 `.iinaplgz` 包，不能直接选择 `.iinaplugin` 插件目录。配置路径后，用 IINA 自带的 CLI 打包，再在设置里选择生成的 `.iinaplgz` 文件：
+
+   ```sh
+   /Applications/IINA.app/Contents/MacOS/iina-plugin pack \
+     "/absolute/path/to/stt/iina/stt.iinaplugin"
+   ```
+
+   命令会在当前目录生成 `stt.iinaplugin-0.1.0.iinaplgz`。打包会复制当前文件，因此修改 `main.js` 后需要重新打包并重新安装。
+3. 开发时也可以不打包，改用 `iina-plugin link` 建立开发插件链接，再在 IINA 插件设置里启用它：
 
    ```sh
    /Applications/IINA.app/Contents/MacOS/iina-plugin link \
      "/absolute/path/to/stt/iina/stt.iinaplugin"
    ```
+
+   以 `.local.iinaplugin` 结尾的目录仅用于保存本机路径配置，通常不纳入版本控制。
 
 插件声明 `file-system`（执行 CLI、读写文件）和 `show-osd`（显示进度）权限。字幕写入 IINA 为插件提供的持久 `@data` 目录；可用菜单在 Finder 查看。每次任务保留独立文件，按需手工清理。插件每个播放窗口最多执行一个任务；多个窗口仍可分别启动任务。
 

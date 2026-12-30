@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-from pathlib import Path
 import types
 import unittest
 from unittest.mock import patch
@@ -12,7 +11,7 @@ import numpy as np
 
 from sttlib.backends import MLXBackend, ctc_tokens
 from sttlib.media import AudioChunk
-from sttlib.pipeline import Session, token_segments, join_text
+from sttlib.pipeline import Session, join_text, token_segments
 
 
 class TokenTimingTests(unittest.TestCase):
@@ -131,6 +130,103 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(result["segments"], [])
         self.assertAlmostEqual(result["duration"], 0.1)
         session.close()
+
+
+class FakeTinyASRBackend:
+    timing_kind = "word"
+
+    def __init__(self):
+        self.calls = []
+        self.detected_audio = []
+        self.detected_language = "zh"
+        self.close_count = 0
+        self.fail_next = False
+
+    def prepare(self, language):
+        pass
+
+    def detect_language(self, audio):
+        self.detected_audio.append(audio)
+        return self.detected_language
+
+    def transcribe_audio(self, audio, language):
+        self.calls.append((audio, language))
+        if self.fail_next:
+            self.fail_next = False
+            raise RuntimeError("tinyasr transcription failed")
+        duration = len(audio) / 16000
+        return [{"start": 0.0, "end": duration, "text": "Complete.",
+                 "language": language, "tokens": [
+                     {"text": " Complete.", "start": duration - 1,
+                      "end": duration - 0.2}]}]
+
+    def close(self):
+        self.close_count += 1
+
+
+class TinyASRSessionTests(unittest.TestCase):
+    def setUp(self):
+        self.waveform = np.ones(62 * 16000, dtype=np.float32)
+        self.backend = FakeTinyASRBackend()
+        self.session = Session()
+        self.addCleanup(self.session.close)
+        self.decode = patch("sttlib.pipeline.decode_audio", return_value=self.waveform)
+        self.decode.start()
+        self.addCleanup(self.decode.stop)
+        self.factory_patch = patch("sttlib.pipeline.TinyASRBackend", return_value=self.backend)
+        self.factory = self.factory_patch.start()
+        self.factory.timing_kind = "word"
+        self.addCleanup(self.factory_patch.stop)
+
+    def test_native_segmenter_receives_complete_audio_and_preserves_late_timestamps(self):
+        with patch("sttlib.pipeline.split_audio") as split:
+            result = self.session.transcribe("long.wav", engine="tinyasr", language="en",
+                                             batch_size=32, chunk_duration=0.25)
+        split.assert_not_called()
+        self.assertIs(self.backend.calls[0][0], self.waveform)
+        self.assertEqual(self.backend.calls[0][1], "en")
+        self.assertEqual(result["duration"], 62)
+        self.assertEqual(result["text"], "Complete.")
+        self.assertEqual(result["timing_kind"], "word")
+        self.assertEqual(result["segments"], [
+            {"start": 61.0, "end": 61.8, "text": "Complete."}])
+
+    def test_auto_language_and_explicit_language_reuse_one_backend_until_close(self):
+        automatic = self.session.transcribe("first.wav", engine="tinyasr")
+        explicit = self.session.transcribe("second.wav", engine="tinyasr", language="en")
+        self.factory.assert_called_once_with()
+        self.assertEqual(automatic["language"], "zh")
+        self.assertEqual(explicit["language"], "en")
+        self.assertEqual([language for _, language in self.backend.calls], ["zh", "en"])
+        self.assertEqual(len(self.backend.detected_audio), 1)
+        self.assertIs(self.backend.detected_audio[0], self.waveform)
+        self.session.close()
+        self.session.close()
+        self.assertEqual(self.backend.close_count, 1)
+        self.assertEqual(self.session.backends, {})
+
+    def test_failure_releases_backend_and_next_request_can_retry(self):
+        replacement = FakeTinyASRBackend()
+        self.backend.fail_next = True
+        self.factory.side_effect = [self.backend, replacement]
+        with self.assertRaisesRegex(RuntimeError, "tinyasr transcription failed"):
+            self.session.transcribe("first.wav", engine="tinyasr", language="en")
+        self.assertEqual(self.backend.close_count, 1)
+        self.assertEqual(self.session.backends, {})
+        result = self.session.transcribe("second.wav", engine="tinyasr", language="en")
+        self.assertEqual(result["text"], "Complete.")
+        self.assertEqual(self.factory.call_count, 2)
+        self.assertIs(self.session.backends["tinyasr"], replacement)
+        self.session.close()
+        self.assertEqual(replacement.close_count, 1)
+
+    def test_no_speech_detected_returns_empty_transcript_without_recognition(self):
+        self.backend.detected_language = None
+        result = self.session.transcribe("noise.wav", engine="tinyasr")
+        self.assertEqual(self.backend.calls, [])
+        self.assertEqual(result["text"], "")
+        self.assertEqual(result["segments"], [])
+        self.assertEqual(result["timing_kind"], "word")
 
 
 class QwenBoundedBatchTests(unittest.TestCase):

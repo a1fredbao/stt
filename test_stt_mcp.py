@@ -4,10 +4,11 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
-from pathlib import Path
 import tempfile
 import threading
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import anyio
 from mcp import Client
@@ -143,6 +144,28 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
             }))
             self.assertEqual(self.session.close_count, 0)
         self.assertEqual(self.session.close_count, 1)
+
+    async def test_tinyasr_engine_and_word_timing_survive_transcription_and_pagination(self):
+        transcribe = self.session.transcribe
+
+        def tinyasr_result(path, **kwargs):
+            result = transcribe(path, **kwargs)
+            result.update(engine="tinyasr", timing_kind="word")
+            return result
+
+        with patch.object(self.session, "transcribe", side_effect=tinyasr_result):
+            async with Client(self.server) as client:
+                first = await self.transcribe(client, engine="tinyasr", language="zh", limit=1)
+                page = self.success(await self.call(client, "stt_get_transcript", {
+                    "transcript_id": first["transcript_id"], "offset": 1, "limit": 2,
+                }))
+        self.assertEqual(first["engine"], "tinyasr")
+        self.assertEqual(first["timing_kind"], "word")
+        self.assertEqual(page["timing_kind"], "word")
+        self.assertEqual(page["segments"], self.session.segments[1:3])
+        self.assertEqual(len(self.session.calls), 1)
+        self.assertEqual(self.session.calls[0][1]["engine"], "tinyasr")
+        self.assertEqual(self.session.calls[0][1]["language"], "zh")
 
     async def test_concurrent_calls_never_enter_shared_session_together(self):
         self.session = BlockingSession()

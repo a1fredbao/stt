@@ -25,13 +25,16 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from stt import atomic_write, error_result, new_session
 from sttlib.backends import ROOT, installed_coreml
 from sttlib.subtitles import to_ass, to_srt
+from sttlib.tinyasr import INSTALL as TINYASR_INSTALL, tinyasr_status
 
-Engine = Literal["auto", "sensevoice", "sensevoice-mlx", "qwen"]
+Engine = Literal["auto", "sensevoice", "sensevoice-mlx", "qwen", "tinyasr"]
+TimingKind = Literal["ctc", "chunk", "word"]
 OutputFormat = Literal["text", "json", "srt", "ass"]
 MAX_TRANSCRIPTS = 8
 TIMING_NOTE = (
     "SenseVoice ctc timestamps are approximate CTC timings; Qwen chunk "
-    "timestamps cover whole chunks. Neither is word-level forced alignment."
+    "timestamps cover whole chunks. tinyasr estimates word times in English "
+    "and character times in Chinese. All timings are approximate."
 )
 
 
@@ -55,9 +58,9 @@ class PageInput(InputModel):
 class TranscribeInput(PageInput):
     input_path: str = Field(min_length=1, max_length=4096, description="Absolute path to an existing local audio/video file, e.g. /absolute/path/会议.m4a. No URLs.")
     engine: Engine = Field(default="auto", description="auto prefers installed Core ML SenseVoice, otherwise Qwen; MLX engines may download model weights on first use.")
-    language: Literal["auto", "zh", "en"] = Field(default="auto", description="Recognition language: auto detection, Mandarin Chinese (zh), or English (en).")
+    language: Literal["auto", "zh", "en"] = Field(default="auto", description="Recognition language: auto detection, Mandarin Chinese (zh), or English (en). tinyasr uses one language for the whole recording.")
     batch_size: int = Field(default=4, ge=1, le=32, strict=True, description="Qwen chunks per batch, 1–32. Lower this if memory is limited.")
-    chunk_duration: float = Field(default=30.0, gt=0, le=600, strict=True, allow_inf_nan=False, description="Maximum chunk seconds. SenseVoice engines require <=30; Qwen supports up to 600. Default 30.")
+    chunk_duration: float = Field(default=30.0, gt=0, le=600, strict=True, allow_inf_nan=False, description="Maximum chunk seconds. SenseVoice requires <=30. tinyasr manages its own chunks. Default 30.")
 
     _input_absolute = field_validator("input_path")(absolute_path)
 
@@ -103,7 +106,7 @@ class TranscriptResult(BaseModel):
     offset: int
     has_more: bool
     next_offset: int | None
-    timing_kind: Literal["ctc", "chunk"]
+    timing_kind: TimingKind
     timing_note: str = TIMING_NOTE
     timings: Timings
 
@@ -111,7 +114,7 @@ class TranscriptResult(BaseModel):
 class EngineStatus(BaseModel):
     engine: str
     dependencies_installed: bool
-    timing_kind: Literal["ctc", "chunk"]
+    timing_kind: TimingKind
     note: str
 
 
@@ -256,6 +259,7 @@ class Runtime:
         with self.lock:
             coreml = installed_coreml()
             mlx = bool(find_spec("mlx") and find_spec("mlx_audio"))
+            tinyasr_languages = tinyasr_status()
             ffmpeg = shutil.which("ffmpeg") or next((path for path in (
                 "/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg",
             ) if Path(path).is_file()), None)
@@ -271,6 +275,9 @@ class Runtime:
                                  note="Requires Apple Silicon and the mlx extra; first use may download SenseVoiceSmall."),
                     EngineStatus(engine="qwen", dependencies_installed=mlx, timing_kind="chunk",
                                  note="Requires Apple Silicon and the mlx extra; first use may download Qwen3-ASR-0.6B-8bit."),
+                    EngineStatus(engine="tinyasr", dependencies_installed=bool(tinyasr_languages), timing_kind="word",
+                                 note=f"Installed language modes: {', '.join(tinyasr_languages)}." if tinyasr_languages else
+                                 f"Install with {TINYASR_INSTALL}."),
                 ],
                 loaded_engines=list(getattr(self.session, "backends", {})),
                 cached_transcripts=len(self.transcripts),

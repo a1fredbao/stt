@@ -23,6 +23,20 @@ Core ML 转换来自 `FluidInference/sensevoice-small-coreml`，版本固定为 
 
 项目使用 uv 管理的 Python 3.14，运行入口不需要 conda。模型、构建缓存及 PCM 临时文件分别保存在项目的 `models/`、`.build/`、`.work/`。
 
+### TinyASR（可选）
+
+TinyASR 使用本机 CPU，支持英文和普通话。需要 Apple Silicon、Xcode Command Line Tools、Rust 及 Cargo，本机已用 Rust 1.100.1 验证。仅使用 TinyASR 时，安装基础 Python 环境和此后端即可：
+
+```sh
+uv sync --python 3.14 --frozen
+.venv/bin/python scripts/setup_tinyasr.py
+./bin/stt "会议.mp4" --engine tinyasr --lang auto --subtitle-output "会议.srt"
+```
+
+安装器从 GitHub 获取固定版本，验证源码和权重的 SHA-256，在项目内构建原生库。版本与校验值见 [TinyASR 清单](native/tinyasr-manifest.json)。库和模型采用上游 Apache-2.0 许可，许可副本随原生库安装在 `.build/tinyasr/<revision>/LICENSE`。中英文、语种识别器和语音活动检测权重合计约 90 MiB（解压后）。只需一种语言时，安装器可加 `--languages en` 或 `--languages zh`，识别时显式指定对应的 `--lang`。已有库需要重建时加 `--rebuild`。已安装 MCP 或 MLX 时，继续使用相应的 `uv sync --extra` 选项以保留那套依赖。
+
+`--lang auto` 从录音中的语音判定英文或中文，然后整条录音使用选中的模型。TinyASR 自行检测语音和分段，忽略 `--chunk-duration` 与 `--batch-size`。默认使用 4 个 CPU 线程，可用 `STT_TINYASR_THREADS` 调整。JSON 中 `timing_kind: "word"` 表示字幕基于模型估算的英文单词或中文字符时间。项目的默认引擎仍是已安装的 Core ML SenseVoice，否则为 Qwen。
+
 ## 使用
 
 ```sh
@@ -44,7 +58,7 @@ Core ML 转换来自 `FluidInference/sensevoice-small-coreml`，版本固定为 
 | 选项                                          | 行为                                                                      |
 | --------------------------------------------- | ------------------------------------------------------------------------- |
 | `--engine auto`                               | 默认；检测到本地运行器与 Core ML 模型时使用 `sensevoice`，否则使用 `qwen` |
-| `--engine sensevoice / sensevoice-mlx / qwen` | 显式选择后端；显式选择失败会返回错误                                      |
+| `--engine sensevoice / sensevoice-mlx / qwen / tinyasr` | 显式选择后端；显式选择失败会返回错误                              |
 | `--lang auto / zh / en`                       | 默认自动识别；兼容 `Chinese`、`English`                                   |
 | `--chunk-duration 30`                         | 连续切块并保留原始时间偏移，在上限附近寻找安静切点；SenseVoice 上限 30 秒 |
 | `--batch-size 4`                              | Qwen 每批块数，默认 4；内存紧张时降低                                     |
@@ -130,7 +144,7 @@ args = []
    }
    ```
 
-   `engine` 可选 `auto`、`sensevoice`、`sensevoice-mlx`、`qwen`，`language` 可选 `auto`、`zh`、`en`。默认 `batch_size` 为 4，`chunk_duration` 为 30 秒；SenseVoice 要求后者不超过 30。MLX 后端首次使用可能下载模型。
+   `engine` 可选 `auto`、`sensevoice`、`sensevoice-mlx`、`qwen`、`tinyasr`，`language` 可选 `auto`、`zh`、`en`。默认 `batch_size` 为 4，`chunk_duration` 为 30 秒；SenseVoice 要求后者不超过 30，TinyASR 自行分段。MLX 后端首次使用可能下载模型。
 
 2. 如果返回 `has_more: true`，调用 `stt_get_transcript`，将返回的 `transcript_id` 和 `next_offset` 填入；继续分页直到 `has_more` 为 `false`：
 
@@ -173,6 +187,7 @@ npx @modelcontextprotocol/inspector ./bin/stt-mcp
 ```sh
 .venv/bin/python scripts/check_mcp.py
 .venv/bin/python scripts/check_mcp.py --sample .benchmarks/stt-benchmark.wav
+.venv/bin/python scripts/check_mcp.py --engine tinyasr --sample .benchmarks/zh-synth.wav
 ```
 
 固定样本的 10 个只读评估题见 [evaluations/stt_mcp.xml](evaluations/stt_mcp.xml)，复现条件与工具调用方式见 [评估说明](evaluations/README.md)。标准答案已通过真实 MCP 调用核验；尚未运行 LLM 自主作答的评估 harness。
@@ -202,7 +217,7 @@ say -v Tingting -r 190 -f .benchmarks/zh-reference.txt -o .benchmarks/zh-synth.a
 ffmpeg -y -i .benchmarks/zh-synth.aiff -ar 16000 -ac 1 .benchmarks/zh-synth.wav
 ```
 
-58 项回归检查通过，覆盖参数及 JSONL 协议、错误恢复、原子写入、长音频完整性、切块偏移、Qwen 自动语言批量输出与字幕格式，以及 MCP 分页、并发串行化、导出保护和取消清理；原生运行器与 MCP 均有真实模型验证。运行完整测试需要安装 `mlx` 和 `mcp` 两个 extra。字幕时间仍是近似值，不能用“最后一个时间戳到达音频末尾”代替逐句准确率验证。
+63 项回归检查通过，覆盖参数及 JSONL 协议、错误恢复、原子写入、长音频完整性、切块偏移、Qwen 自动语言批量输出与字幕格式，以及 MCP 分页、并发串行化、导出保护和取消清理。TinyASR 额外覆盖完整音频传递、语种选择、模型复用与失败重试，并通过真实模型的 CLI、视频字幕和 MCP 验证。运行完整测试需要安装 `mlx` 和 `mcp` 两个 extra。字幕时间仍是近似值，不能用“最后一个时间戳到达音频末尾”代替逐句准确率验证。
 
 ## Free-Threaded Python
 

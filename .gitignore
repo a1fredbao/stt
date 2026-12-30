@@ -242,3 +242,6 @@ models/
 !.benchmarks/backend-benchmark.py
 !.benchmarks/backend-results.json
 !.benchmarks/zh-reference.txt
+
+iina/stt.local.iinaplugin
+iina/stt.local.iinaplgz

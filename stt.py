@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-ENGINES = ("auto", "sensevoice", "sensevoice-mlx", "qwen")
+ENGINES = ("auto", "sensevoice", "sensevoice-mlx", "qwen", "tinyasr")
 
 
 def positive_int(value):
@@ -47,10 +47,10 @@ def make_parser():
     parser.add_argument("--engine", choices=ENGINES, default="auto", help="auto 优先已安装的 Core ML SenseVoice，否则 Qwen")
     parser.add_argument("-l", "--lang", type=language, default="auto", help="auto / zh / en（兼容 Chinese / English）")
     parser.add_argument("-b", "--batch-size", type=positive_int, default=4, help="Qwen 批大小（默认 4）")
-    parser.add_argument("--chunk-duration", type=positive_float, default=30.0, help="每块最大秒数；SenseVoice 上限 30（默认 30）")
+    parser.add_argument("--chunk-duration", type=positive_float, default=30.0, help="每块最大秒数；SenseVoice 上限 30（默认 30）；tinyasr 自行分段")
     parser.add_argument("--format", choices=("text", "json", "srt", "ass"), default="text")
     parser.add_argument("-o", "--output", help="将所选格式写入文件，省略则输出到 stdout")
-    parser.add_argument("--subtitle-output", help="另存 .srt 或 .ass 字幕（CTC 为近似时间，Qwen 为分块时间）")
+    parser.add_argument("--subtitle-output", help="另存 .srt 或 .ass 字幕")
     parser.add_argument("--stats", action="store_true", help="在 stderr 显示加载和识别耗时")
     parser.add_argument("--serve", action="store_true", help="stdin/stdout JSONL 接口，复用已加载模型；每行一个请求")
     return parser
